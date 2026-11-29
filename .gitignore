@@ -1,0 +1,19 @@
+# Donnees generees (se recreent avec : python data/producer.py --mode file --n 50000)
+data/events_history.jsonl
+data/*.jsonl
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Systeme / editeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+~$*.docx

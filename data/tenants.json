@@ -1,0 +1,12 @@
+{"tenant_id": "T-01", "name": "Atlas Logistique", "sector": "logistique", "plan": "enterprise", "city": "Casablanca", "seats": 320, "created_at": "2023-02-14"}
+{"tenant_id": "T-02", "name": "Rif Assurances", "sector": "assurance", "plan": "enterprise", "city": "Tanger", "seats": 260, "created_at": "2023-05-03"}
+{"tenant_id": "T-03", "name": "Souss Agritech", "sector": "agriculture", "plan": "pro", "city": "Agadir", "seats": 110, "created_at": "2023-09-21"}
+{"tenant_id": "T-04", "name": "Médina Retail", "sector": "commerce", "plan": "pro", "city": "Marrakech", "seats": 150, "created_at": "2024-01-08"}
+{"tenant_id": "T-05", "name": "Gharb Pièces Auto", "sector": "industrie", "plan": "pro", "city": "Kénitra", "seats": 90, "created_at": "2024-03-17"}
+{"tenant_id": "T-06", "name": "Fès Edu Online", "sector": "education", "plan": "starter", "city": "Fès", "seats": 60, "created_at": "2024-06-02"}
+{"tenant_id": "T-07", "name": "Oasis Santé", "sector": "sante", "plan": "enterprise", "city": "Rabat", "seats": 230, "created_at": "2023-11-29"}
+{"tenant_id": "T-08", "name": "Dakhla Pêche Export", "sector": "agroalimentaire", "plan": "starter", "city": "Dakhla", "seats": 35, "created_at": "2024-09-10"}
+{"tenant_id": "T-09", "name": "Ifrane Voyages", "sector": "tourisme", "plan": "starter", "city": "Ifrane", "seats": 40, "created_at": "2025-01-15"}
+{"tenant_id": "T-10", "name": "Oriental Télécom Services", "sector": "telecom", "plan": "pro", "city": "Oujda", "seats": 120, "created_at": "2024-04-25"}
+{"tenant_id": "T-11", "name": "Casa FinTech Lab", "sector": "finance", "plan": "enterprise", "city": "Casablanca", "seats": 180, "created_at": "2023-07-11"}
+{"tenant_id": "T-12", "name": "Tétouan Design Studio", "sector": "creatif", "plan": "free", "city": "Tétouan", "seats": 20, "created_at": "2025-06-30"}
