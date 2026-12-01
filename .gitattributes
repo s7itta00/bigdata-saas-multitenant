@@ -1,0 +1,5 @@
+# Scripts executes dans les conteneurs Linux : fins de ligne LF obligatoires
+*.sh text eol=lf
+*.py text eol=lf
+*.scala text eol=lf
+*.properties text eol=lf
