@@ -1,28 +1,35 @@
-# Plateforme Big Data pour un SaaS multi-tenant : Jalon 1 (batch)
+# Plateforme Big Data pour un SaaS multi-tenant (Spark, Kafka, MinIO, Delta Lake, GraphX)
 
 Projet du module **Écosystème Big Data** (5IASDR, EMSI, année universitaire 2026/2027).
 
 - **Réalisé par :** Adam Sahtellil et Ilyas Kabbouri (binôme)
 - **Encadré par :** Pr. Meryem Ennakri
+- **Rapport final (Parties 1 à 6) :** [`rapport/Rapport_Final_Ecosysteme_BigData.pdf`](rapport/Rapport_Final_Ecosysteme_BigData.pdf)
 - **Rapport du Jalon 1 :** [`rapport/Rapport_Jalon1_Ecosysteme_BigData.pdf`](rapport/Rapport_Jalon1_Ecosysteme_BigData.pdf)
 
-Le Jalon 1 couvre les **Parties 1, 2 et 3** :
-
-| Partie | Contenu | Notebook |
-|---|---|---|
-| 1. Cluster et positionnement | Docker Compose (Kafka, Spark Master + 2 Workers, MinIO, Jupyter), bucket `lake`, topic `events`, SparkSession | `notebooks/partie1_cluster.ipynb` |
-| 2. SparkCore (RDD) | `textFile`, `map`, `filter`, `reduceByKey`, top 5, lineage, DAG | `notebooks/partie2_rdd.ipynb` |
-| 3. Spark SQL et DataFrames | schéma `StructType`, API DataFrame + SQL, jointure, UDF vs `when`, Parquet partitionné, `explain(True)` | `notebooks/partie3_dataframes.ipynb` |
+| Jalon | Partie | Contenu | Code |
+|---|---|---|---|
+| 1 | 1. Cluster et positionnement | Docker Compose (Kafka, Spark Master + 2 Workers, MinIO, Jupyter), bucket `lake`, topic `events`, SparkSession | `notebooks/partie1_cluster.ipynb` |
+| 1 | 2. SparkCore (RDD) | `textFile`, `map`, `filter`, `reduceByKey`, top 5, lineage, DAG | `notebooks/partie2_rdd.ipynb` |
+| 1 | 3. Spark SQL et DataFrames | schéma `StructType`, API DataFrame + SQL, jointure, UDF vs `when`, Parquet partitionné, `explain(True)` | `notebooks/partie3_dataframes.ipynb` |
+| 2 | 4. Structured Streaming | source Kafka, `from_json`, sink console (append / complete), Bronze JSON, watermark 10 min | `jobs/partie4_streaming.py` |
+| 2 | 5. Pipeline de production | `dropDuplicatesWithinWatermark`, jointure stream-static, Silver Parquet, fenêtres tumbling / sliding / session, Gold **Delta Lake** (MERGE idempotent), reprise par checkpoint | `jobs/partie5_pipeline.py` |
+| 2 | 6. Graphes | GraphFrames (motifs, degrés, isolation des tenants, anomalies) en PySpark ; GraphX (degrés, `connectedComponents`, `pageRank`) en **Scala** | `jobs/partie6_graphframes.py`, `jobs/partie6_graphx.scala` |
 
 ### Contenu du dépôt
 
 ```
 .
 ├── docker-compose.yml        Kafka, Spark Master + 2 Workers, MinIO (+ console), Jupyter
-├── notebooks/                partie1_cluster, partie2_rdd, partie3_dataframes (.ipynb)
+├── notebooks/                Jalon 1 : partie1_cluster, partie2_rdd, partie3_dataframes (.ipynb)
+├── jobs/                     Jalon 2 : scripts lancés avec spark-submit / spark-shell
+│   ├── lancer.sh             lanceur PySpark (packages Kafka, S3A, Delta ; logs réduits)
+│   ├── lancer_scala.sh       lanceur spark-shell pour GraphX
+│   ├── partie4_streaming.py  partie5_pipeline.py  partie6_graphframes.py  partie6_graphx.scala
+│   └── sorties/              visualisation du sous-graphe (PNG) et métriques JSON pour le dashboard
 ├── data/                     producer.py, tenants.json, graph/ (données fournies)
-├── rapport/                  rapport PDF du Jalon 1
-└── captures/                 captures d'écran demandées (Spark UI, MinIO, Kafka, explain…)
+├── rapport/                  rapports PDF
+└── captures/                 52 captures (Jalon 1 : 1 à 26, Partie 4 : 27 à 31, Partie 5 : 32 à 41, Partie 6 : 42 à 52)
 ```
 
 ---
@@ -30,16 +37,21 @@ Le Jalon 1 couvre les **Parties 1, 2 et 3** :
 ## 1. Architecture
 
 ```
-producer.py ──► events_history.jsonl ──► MinIO  lake/bronze/history/
-                                              │
-          Jupyter (Driver PySpark) ◄──────────┘
-                 │  spark://spark-master:7077
-                 ▼
-          Spark Master ──► Worker 1 (2 cœurs, 2 Go)
-                       └─► Worker 2 (2 cœurs, 2 Go)
-                 │
-                 ▼
-          MinIO  lake/silver/events_history/  (Parquet partitionné par tenant_id)
+Jalon 1 (batch)
+producer.py --mode file ──► events_history.jsonl ──► MinIO lake/bronze/history/
+                                                          │
+Jalon 2 (temps réel)                                      │
+producer.py --mode kafka ──► Kafka (topic events, 3 partitions)
+                                    │                     │
+                                    ▼                     ▼
+              Jupyter = Driver (notebooks, spark-submit, spark-shell)
+                                    │  spark://spark-master:7077
+                                    ▼
+              Spark Master ──► Worker 1 (2 cœurs, 2 Go) / Worker 2 (2 cœurs, 2 Go)
+                                    │
+                                    ▼
+              MinIO lake/  bronze ──► silver (Parquet) ──► gold (Delta Lake + graph_analysis)
+                           checkpoints/ (offsets et état du streaming)
 ```
 
 | Service | Rôle | Port(s) sur la machine |
@@ -60,7 +72,12 @@ producer.py ──► events_history.jsonl ──► MinIO  lake/bronze/history/
 | Apache Spark | **3.5.0** (Scala 2.12.18, Hadoop 3.3.4) | `quay.io/jupyter/pyspark-notebook:spark-3.5.0` |
 | Python (driver et executors) | **3.11.8** | même image |
 | Java | OpenJDK **17.0.9** | même image |
-| Connecteur S3A | `org.apache.hadoop:hadoop-aws:3.3.4` (+ `aws-java-sdk-bundle 1.12.262`) | téléchargé par `spark.jars.packages` |
+| Connecteur S3A | `org.apache.hadoop:hadoop-aws:3.3.4` (+ `aws-java-sdk-bundle 1.12.262`) | téléchargé par `--packages` / `spark.jars.packages` |
+| Connecteur Kafka | `org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0` (`kafka-clients 3.4.1`) | `--packages` (jobs/lancer.sh) |
+| Delta Lake | `io.delta:delta-spark_2.12:3.2.0` (compatible Spark 3.5) | `--packages` (jobs/lancer.sh) |
+| GraphFrames | `graphframes:graphframes:0.8.3-spark3.5-s_2.12` (dépôt https://repos.spark-packages.org) | `--packages` via `EXTRA_PACKAGES` |
+| GraphX | 3.5.0, inclus dans Spark ; script Scala exécuté par `spark-shell -i` | — |
+| Producteur Kafka (hôte) | `kafka-python` (`pip install kafka-python`) | — |
 | Apache Kafka | **3.8.0** (KRaft, sans ZooKeeper) | `apache/kafka:3.8.0` |
 | MinIO server / client `mc` | 2025-07-23 / 2025-07-21 | `bitnamilegacy/minio:2025.7.23-debian-12-r5` |
 | Console MinIO | 2.0.2 | `bitnamilegacy/minio-object-browser:2.0.2-debian-12-r4` |
@@ -148,7 +165,65 @@ spark = (SparkSession.builder
 
 Pendant l'exécution, la Spark UI de l'application (jobs, DAG, stages, onglet SQL) est sur http://localhost:4040.
 
-### 4.5 Arrêter
+### 4.5 Jalon 2 : streaming et graphes (Parties 4, 5, 6)
+
+Les scripts du dossier `jobs/` sont lancés **depuis Windows**, dans le conteneur `jupyter` (le Driver).
+Le sink console s'affiche ainsi directement dans le terminal. **Une seule application Spark à la fois**
+(la VM Docker dispose d'environ 3,6 Go) ; arrêter chaque script avec **Ctrl+C**.
+
+**Terminal 1 : le producteur** (20 événements/s dans le topic `events`, à laisser tourner)
+
+```powershell
+pip install kafka-python
+python data/producer.py --mode kafka --rate 20
+```
+
+**Terminal 2 : Partie 4 (Structured Streaming)**
+
+```powershell
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie4_streaming.py brut        # console append + Bronze JSON
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie4_streaming.py comptage    # par tenant et statut (complete)
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie4_streaming.py watermark   # fenêtres 5 min + watermark 10 min
+```
+
+**Terminal 2 : Partie 5 (pipeline de production)**
+
+```powershell
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py pipeline            # Silver Parquet + Gold Delta
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py fenetres tumbling   # 10 min
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py fenetres sliding    # 10 min, pas de 5 min
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py fenetres session    # inactivité 5 min (~7 min d'attente)
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py gold                # relecture Delta + DESCRIBE HISTORY
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py offsets             # contenu du checkpoint
+docker exec -it jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py verif               # preuve sans perte ni doublon
+```
+
+Comparaison avec les *consumer groups* Kafka : Structured Streaming **ne valide pas ses offsets dans Kafka**
+(ils sont dans le checkpoint), donc `--list` n'affiche aucun groupe Spark. Un consommateur classique, lui,
+enregistre ses offsets dans Kafka :
+
+```powershell
+docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --list
+docker exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic events --group groupe-demo --from-beginning --max-messages 500
+docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --group groupe-demo
+docker exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic events
+```
+
+Reprise après arrêt : lancer `pipeline`, l'arrêter (Ctrl+C), laisser le producteur tourner 2 minutes,
+relancer `pipeline` : le premier micro-batch repart exactement de l'offset enregistré dans
+`lake/checkpoints/partie5_silver/offsets/`, puis `verif` montre 0 doublon et 0 perte hors watermark.
+
+**Partie 6 (graphes)** : le producteur n'est pas nécessaire.
+
+```powershell
+docker exec -it -e EXTRA_PACKAGES=graphframes:graphframes:0.8.3-spark3.5-s_2.12 jupyter bash /home/jovyan/jobs/lancer.sh partie6_graphframes.py
+docker exec -it jupyter bash /home/jovyan/jobs/lancer_scala.sh partie6_graphx.scala
+```
+
+GraphFrames écrit d'abord le graphe en Parquet (`lake/silver/graph/`) : le script GraphX le relit,
+il doit donc être lancé **après**.
+
+### 4.6 Arrêter
 
 ```powershell
 docker compose stop      # arrête les conteneurs (les données MinIO sont conservées)
@@ -173,25 +248,72 @@ Les données fournies sont celles du **SaaS multi-tenant**. Le tableau ci-dessou
 | UDF `distance_band` | UDF `latency_band` : rapide (< 200 ms), moyen (200-1000 ms), lent (> 1000 ms) |
 | partitionnement par `city` | partitionnement par **`tenant_id`** |
 
-Organisation du bucket `lake` à la fin du Jalon 1 :
+Organisation du bucket `lake` (Jalons 1 et 2) :
 
 ```
 lake/
 ├── bronze/
-│   ├── history/events_history.jsonl        (brut, 15 Mo)
-│   └── referentiel/tenants.json
-└── silver/
-    └── events_history/                     (Parquet snappy, dédoublonné, + latency_band et date)
-        ├── tenant_id=T-01/  …  tenant_id=T-12/
-        └── _SUCCESS
+│   ├── history/events_history.jsonl          (Jalon 1 : historique brut, 15 Mo)
+│   ├── referentiel/tenants.json
+│   └── events_raw/date=AAAA-MM-JJ/           (Partie 4 : JSON bruts lus dans Kafka)
+├── silver/
+│   ├── events_history/tenant_id=../          (Jalon 1 : Parquet dédoublonné)
+│   ├── events_clean/tenant_id=../date=../    (Partie 5 : flux dédoublonné + tenant + latency_band)
+│   └── graph/{vertices,edges}/               (Partie 6 : graphe préparé, relu par GraphX)
+├── gold/
+│   ├── kpi_tenant_10min/                     (Partie 5 : table Delta Lake, _delta_log/)
+│   └── graph_analysis/<table>/tenant_id=../  (Partie 6 : métriques, degrés, motifs, anomalies,
+│                                              PageRank, composantes, comparaison des degrés)
+└── checkpoints/
+    ├── partie4_bronze/                        (offsets/, commits/, sources/, metadata)
+    ├── partie5_silver/                        (+ state/ : état du dédoublonnage)
+    └── partie5_gold/                          (+ state/ : état des agrégations fenêtrées)
 ```
+
+Correspondance supplémentaire pour le Jalon 2 :
+
+| Énoncé | Ce projet |
+|---|---|
+| `dropDuplicates(["order_id","status"])` + watermark | `dropDuplicatesWithinWatermark(["event_id"])` (Spark 3.5) |
+| jointure stream-static avec `restaurants` | jointure avec `tenants.json` (diffusée) |
+| Silver partitionné par `city` et `date` | partitionné par `tenant_id` et `date` |
+| tumbling 10 min : commandes et CA | nombre d'événements, erreurs, refus, latence moyenne, utilisateurs |
+| sliding 10/5 min : taux d'annulation | taux d'erreur (ERROR / total) |
+| session par `courier_id` | session par `user_id` (inactivité 5 min) |
+| `gold/kpi_city_10min/` | `gold/kpi_tenant_10min/` (Delta, MERGE par micro-batch) |
 
 ---
 
 ## 6. Principaux résultats
 
+**Jalon 1 (batch)**
+
 | Mesure | Valeur |
 |---|---|
+| Événements chargés / statut OK | 50 000 / 47 843 |
+| Événements OK, 1er tenant | T-01 : 10 790 |
+| Top 1 des ressources | RS-01-0195 : 285 accès |
+| Lignes Silver après `dropDuplicates(["event_id"])` | 49 031 |
+| UDF Python vs `when/otherwise` | 20,71 s vs 8,35 s (**×2,5**) |
+| Stratégie de jointure (`explain(True)`) | **BroadcastHashJoin** (`tenants` est diffusée) |
+
+**Jalon 2 (streaming et graphes)** : tests du 01/12/2026, producteur à 20 événements/s
+
+| Mesure | Valeur |
+|---|---|
+| Micro-batch console (trigger 10 s) | ~180 à 200 événements par batch |
+| Watermark 10 min | événements de plus de 10 min de retard rejetés (`numRowsDroppedByWatermark`) |
+| Preuve « sans doublon » | Silver : 11 735 lignes = 11 735 `event_id` distincts ; Kafka sur la même plage : 215 doublons envoyés |
+| Preuve « sans perte » | 141 `event_id` absents de Silver, **tous** avec plus de 10,5 min de retard (rejet par le watermark) |
+| Reprise après arrêt | le 1er batch après redémarrage repart de l'offset du dernier batch validé (`checkpoints/partie5_silver/offsets/`) |
+| Table Delta Gold | `DESCRIBE HISTORY` : WRITE puis MERGE, une version par micro-batch (~35 s par MERGE) |
+| Graphe | 2 807 sommets (1 441 users, 102 rôles, 1 264 ressources), 15 764 arêtes valides, 51 orphelines |
+| Isolation des tenants | 0 collision d'identifiants ; **36 arêtes inter-tenant** (1 HAS_ROLE, 2 CAN_ACCESS, 33 ACCESSED) |
+| Motif user → rôle → ressource | 67 866 chaînes (GraphFrames `find`, 2,2 s) |
+| Anomalies (7 règles à seuils) | cumul de 10 rôles (U-07-0117), admin désactivé encore actif (U-04-0129, 39 accès), consultant avec un rôle dans T-08 (U-01-0072), rôle T-11 donnant accès à T-02, exports massifs d'un compte de service |
+| GraphX vs GraphFrames | 0 écart de degré sur 2 807 sommets ; 1 composante connexe par tenant ; PageRank max = rôle MEMBER |
+
+---|---|
 | Événements chargés / statut OK | 50 000 / 47 843 |
 | Événements OK, 1er tenant | T-01 : 10 790 |
 | Top 1 des ressources | RS-01-0195 : 285 accès |
@@ -212,3 +334,8 @@ lake/
 | `pull access denied for minio/mc` | images officielles MinIO retirées | utiliser les images `bitnamilegacy/*` du `docker-compose.yml` |
 | `lookup quay.io: no such host` pendant `docker compose up` | DNS de Docker Desktop | redémarrer Docker Desktop, puis `docker pull hello-world` pour tester |
 | `(unhealthy)` sur les conteneurs Spark | le test de santé de l'image vérifie Jupyter, pas Spark | sans conséquence : vérifier les Workers sur le port 8080 |
+| Docker ne répond plus (`500 Internal Server Error`), PC figé | RAM saturée : plusieurs applications Spark tournent en même temps, ou disque C: plein | arrêter chaque script avec **Ctrl+C** ; vérifier sur http://localhost:8080 qu'aucune application ne reste « RUNNING » ; garder plusieurs Go libres sur C: |
+| `Lost executor ... heartbeat` pendant la Partie 6 | mémoire insuffisante pour 2 Executors | `docker compose stop kafka minio-console`, puis lancer avec `-e CORES_MAX=2` (un seul Executor) |
+| Rien ne s'affiche pendant ~40 s au lancement d'un script | démarrage de la JVM et de l'application Spark | normal ; le 1er micro-batch apparaît ensuite toutes les 10 à 20 s |
+| `Failed to find data source: kafka` | packages non chargés | toujours passer par `jobs/lancer.sh` (il ajoute `--packages`) |
+| `Update output mode not supported for session window` | limite de Spark | les sessions utilisent le mode **append** |

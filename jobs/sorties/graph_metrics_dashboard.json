@@ -1,0 +1,1188 @@
+{
+  "par_tenant": [
+    {
+      "tenant_id": "T-01",
+      "nb_users": 293,
+      "nb_roles": 7,
+      "nb_resources": 198,
+      "HAS_ROLE": 400,
+      "CAN_ACCESS": 702,
+      "ACCESSED": 2102,
+      "nb_chaines": 21925,
+      "users_avec_droits": 293,
+      "ressources_atteintes": 215,
+      "droits_effectifs": 18390
+    },
+    {
+      "tenant_id": "T-02",
+      "nb_users": 231,
+      "nb_roles": 8,
+      "nb_resources": 197,
+      "HAS_ROLE": 301,
+      "CAN_ACCESS": 756,
+      "ACCESSED": 1606,
+      "nb_chaines": 13014,
+      "users_avec_droits": 231,
+      "ressources_atteintes": 197,
+      "droits_effectifs": 11779
+    },
+    {
+      "tenant_id": "T-03",
+      "nb_users": 102,
+      "nb_roles": 8,
+      "nb_resources": 111,
+      "HAS_ROLE": 144,
+      "CAN_ACCESS": 425,
+      "ACCESSED": 596,
+      "nb_chaines": 3981,
+      "users_avec_droits": 102,
+      "ressources_atteintes": 111,
+      "droits_effectifs": 3586
+    },
+    {
+      "tenant_id": "T-04",
+      "nb_users": 143,
+      "nb_roles": 7,
+      "nb_resources": 114,
+      "HAS_ROLE": 200,
+      "CAN_ACCESS": 321,
+      "ACCESSED": 889,
+      "nb_chaines": 6161,
+      "users_avec_droits": 143,
+      "ressources_atteintes": 114,
+      "droits_effectifs": 5402
+    },
+    {
+      "tenant_id": "T-05",
+      "nb_users": 84,
+      "nb_roles": 10,
+      "nb_resources": 73,
+      "HAS_ROLE": 104,
+      "CAN_ACCESS": 314,
+      "ACCESSED": 478,
+      "nb_chaines": 1819,
+      "users_avec_droits": 84,
+      "ressources_atteintes": 73,
+      "droits_effectifs": 1709
+    },
+    {
+      "tenant_id": "T-06",
+      "nb_users": 52,
+      "nb_roles": 10,
+      "nb_resources": 61,
+      "HAS_ROLE": 66,
+      "CAN_ACCESS": 273,
+      "ACCESSED": 276,
+      "nb_chaines": 919,
+      "users_avec_droits": 52,
+      "ressources_atteintes": 61,
+      "droits_effectifs": 867
+    },
+    {
+      "tenant_id": "T-07",
+      "nb_users": 191,
+      "nb_roles": 10,
+      "nb_resources": 149,
+      "HAS_ROLE": 259,
+      "CAN_ACCESS": 637,
+      "ACCESSED": 1302,
+      "nb_chaines": 9341,
+      "users_avec_droits": 191,
+      "ressources_atteintes": 149,
+      "droits_effectifs": 7990
+    },
+    {
+      "tenant_id": "T-08",
+      "nb_users": 31,
+      "nb_roles": 9,
+      "nb_resources": 50,
+      "HAS_ROLE": 42,
+      "CAN_ACCESS": 194,
+      "ACCESSED": 114,
+      "nb_chaines": 440,
+      "users_avec_droits": 31,
+      "ressources_atteintes": 50,
+      "droits_effectifs": 394
+    },
+    {
+      "tenant_id": "T-09",
+      "nb_users": 34,
+      "nb_roles": 7,
+      "nb_resources": 56,
+      "HAS_ROLE": 46,
+      "CAN_ACCESS": 166,
+      "ACCESSED": 156,
+      "nb_chaines": 568,
+      "users_avec_droits": 34,
+      "ressources_atteintes": 56,
+      "droits_effectifs": 506
+    },
+    {
+      "tenant_id": "T-10",
+      "nb_users": 109,
+      "nb_roles": 10,
+      "nb_resources": 89,
+      "HAS_ROLE": 142,
+      "CAN_ACCESS": 405,
+      "ACCESSED": 490,
+      "nb_chaines": 3331,
+      "users_avec_droits": 109,
+      "ressources_atteintes": 89,
+      "droits_effectifs": 2957
+    },
+    {
+      "tenant_id": "T-11",
+      "nb_users": 152,
+      "nb_roles": 7,
+      "nb_resources": 126,
+      "HAS_ROLE": 191,
+      "CAN_ACCESS": 371,
+      "ACCESSED": 1054,
+      "nb_chaines": 6098,
+      "users_avec_droits": 152,
+      "ressources_atteintes": 128,
+      "droits_effectifs": 5634
+    },
+    {
+      "tenant_id": "T-12",
+      "nb_users": 19,
+      "nb_roles": 9,
+      "nb_resources": 40,
+      "HAS_ROLE": 26,
+      "CAN_ACCESS": 147,
+      "ACCESSED": 69,
+      "nb_chaines": 269,
+      "users_avec_droits": 19,
+      "ressources_atteintes": 40,
+      "droits_effectifs": 243
+    }
+  ],
+  "anomalies": [
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072",
+      "regle": "R1_cumul_roles",
+      "gravite": "moyenne",
+      "motif": "titulaire de 4 roles (seuil 4)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0117",
+      "regle": "R1_cumul_roles",
+      "gravite": "moyenne",
+      "motif": "titulaire de 10 roles (seuil 4)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0242",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0241",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0145",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0127",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0096",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role admin (niveau 4), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0066",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role admin (niveau 4), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0048",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0070",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role billing (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0039",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role billing (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0008",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0129",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "haute",
+      "motif": "compte desactive, role admin (niveau 4), 39 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0130",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role admin (niveau 4), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0047",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role admin (niveau 4), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0110",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0073",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role admin (niveau 4), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-09",
+      "entite": "U-09-0014",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role developer (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-09",
+      "entite": "U-09-0014",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-10",
+      "entite": "U-10-0010",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role developer (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0106",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role billing (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0106",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-12",
+      "entite": "U-12-0009",
+      "regle": "R2_compte_desactive_privilegie",
+      "gravite": "moyenne",
+      "motif": "compte desactive, role manager (niveau 3), 0 acces dans l'historique"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RL-08-MANAGER",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "HAS_ROLE vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0019",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0037",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0017",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0009",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0015",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0031",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0025",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0003",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0044",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0034",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0005",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0012",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0042",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0072 -> RS-08-0016",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-08"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "RL-11-VIEWER -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "CAN_ACCESS vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "RL-11-VIEWER -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "CAN_ACCESS vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0084 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0108 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0139 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0043 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0043 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0086 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0077 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0100 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0051 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0060 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0101 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0075 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0051 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0086 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0061 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0024 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0024 -> RS-02-0190",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0061 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0126 -> RS-02-0080",
+      "regle": "R3_lien_inter_tenant",
+      "gravite": "critique",
+      "motif": "ACCESSED vers le tenant T-02"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0152 -> RS-01-9280",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0121 -> RS-01-9497",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0037 -> RS-01-9120",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0192 -> RS-01-9489",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0052 -> RS-01-9516",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0198 -> RS-01-9185",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-01",
+      "entite": "U-01-0252 -> RS-01-9529",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "RL-02-OWNER -> RS-02-9279",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0201 -> RS-02-9337",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0099 -> RS-02-9107",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0020 -> RS-02-9406",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0216 -> RS-02-9426",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0148 -> RS-02-9152",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0055 -> RS-02-9827",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0131 -> RS-02-9397",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0225 -> RS-02-9546",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0142 -> RS-02-9641",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0084 -> RS-02-9178",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-02",
+      "entite": "U-02-0007 -> RS-02-9510",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "RL-03-BILLING -> RS-03-9991",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0098 -> RS-03-9582",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "RL-04-API_SERVICE -> RS-04-9435",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0120 -> RS-04-9813",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0110 -> RS-04-9288",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0114 -> RS-04-9663",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0142 -> RS-04-9250",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0134 -> RS-04-9690",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0036 -> RS-04-9671",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0008 -> RS-05-9101",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0004 -> RS-05-9496",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0084 -> RS-05-9310",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0068 -> RS-05-9790",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0050 -> RS-05-9187",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0008 -> RS-05-9764",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-05",
+      "entite": "U-05-0058 -> RS-05-9656",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-06",
+      "entite": "U-06-0030 -> RS-06-9170",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-06",
+      "entite": "U-06-0008 -> RS-06-9837",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-06",
+      "entite": "U-06-0014 -> RS-06-9769",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-06",
+      "entite": "U-06-0011 -> RS-06-9345",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0042 -> RS-07-9214",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0078 -> RS-07-9171",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0082 -> RS-07-9618",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0162 -> RS-07-9143",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0165 -> RS-07-9312",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-07",
+      "entite": "U-07-0026 -> RS-07-9888",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-09",
+      "entite": "U-09-0004 -> RS-09-9772",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-09",
+      "entite": "U-09-0034 -> RS-09-9495",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0060 -> RS-11-9408",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0061 -> RS-11-9361",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0041 -> RS-11-9867",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-11",
+      "entite": "U-11-0008 -> RS-11-9697",
+      "regle": "R4_arete_orpheline",
+      "gravite": "basse",
+      "motif": "droit vers une ressource absente du referentiel (supprimee)"
+    },
+    {
+      "tenant_id": "T-06",
+      "entite": "RS-06-0033",
+      "regle": "R5_ressource_sensible_exposee",
+      "gravite": "moyenne",
+      "motif": "ressource confidential accessible a 100 % des utilisateurs"
+    },
+    {
+      "tenant_id": "T-12",
+      "entite": "RS-12-0027",
+      "regle": "R5_ressource_sensible_exposee",
+      "gravite": "moyenne",
+      "motif": "ressource confidential accessible a 100 % des utilisateurs"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0031",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0008",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "7 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0066",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0037",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0090",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0099",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "10 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0035",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "8 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0053",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "9 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0068",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0096",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "8 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0030",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0092",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "9 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0052",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0047",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0048",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0098",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "7 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0044",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0078",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0004",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "11 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0040",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0089",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0067",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0003",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "8 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0105",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0056",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "7 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0063",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0026",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0088",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "8 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0005",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "10 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0050",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "10 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0033",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "8 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100 -> RS-03-0097",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "6 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-04",
+      "entite": "U-04-0104 -> RS-04-0061",
+      "regle": "R6_acces_refuses_repetes",
+      "gravite": "moyenne",
+      "motif": "5 acces refuses sur la meme ressource"
+    },
+    {
+      "tenant_id": "T-03",
+      "entite": "U-03-0100",
+      "regle": "R7_exports_massifs_compte_service",
+      "gravite": "haute",
+      "motif": "320 exports de ressources sensibles"
+    }
+  ],
+  "chronos_graphframes_s": {
+    "motif_find": 4.84,
+    "degres": 3.07
+  }
+}

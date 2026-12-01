@@ -98,7 +98,10 @@ services:
     volumes:
       - ./notebooks:/home/jovyan/work
       - ./data:/home/jovyan/data
+      - ./jobs:/home/jovyan/jobs        # scripts streaming (Parties 4 et 5) lances avec spark-submit
+      - ivy-cache:/home/jovyan/.ivy2    # jars Kafka / S3A / Delta telecharges une seule fois
     depends_on: [spark-master, minio, kafka]
 
 volumes:
   minio-data:
+  ivy-cache:
