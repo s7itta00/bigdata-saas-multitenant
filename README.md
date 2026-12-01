@@ -4,7 +4,8 @@ Projet du module **Écosystème Big Data** (5IASDR, EMSI, année universitaire 2
 
 - **Réalisé par :** Adam Sahtellil et Ilyas Kabbouri (binôme)
 - **Encadré par :** Pr. Meryem Ennakri
-- **Rapport final (Parties 1 à 6) :** [`rapport/Rapport_Final_Ecosysteme_BigData.pdf`](rapport/Rapport_Final_Ecosysteme_BigData.pdf)
+- **Rapport final (Parties 1 à 6, 9 pages) :** [`rapport/Rapport_Final_Ecosysteme_BigData.pdf`](rapport/Rapport_Final_Ecosysteme_BigData.pdf)
+- **Rapport final détaillé (50 pages, toutes les captures) :** [`rapport/Rapport_Final_Detaille_Ecosysteme_BigData.pdf`](rapport/Rapport_Final_Detaille_Ecosysteme_BigData.pdf)
 - **Rapport du Jalon 1 :** [`rapport/Rapport_Jalon1_Ecosysteme_BigData.pdf`](rapport/Rapport_Jalon1_Ecosysteme_BigData.pdf)
 
 | Jalon | Partie | Contenu | Code |
@@ -28,7 +29,7 @@ Projet du module **Écosystème Big Data** (5IASDR, EMSI, année universitaire 2
 │   ├── partie4_streaming.py  partie5_pipeline.py  partie6_graphframes.py  partie6_graphx.scala
 │   └── sorties/              visualisation du sous-graphe (PNG) et métriques JSON pour le dashboard
 ├── data/                     producer.py, tenants.json, graph/ (données fournies)
-├── rapport/                  rapports PDF
+├── rapport/                  rapports PDF : Jalon 1, final (9 pages), final détaillé (50 pages)
 └── captures/                 52 captures (Jalon 1 : 1 à 26, Partie 4 : 27 à 31, Partie 5 : 32 à 41, Partie 6 : 42 à 52)
 ```
 
