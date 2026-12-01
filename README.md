@@ -1,6 +1,6 @@
 # Plateforme Big Data pour un SaaS multi-tenant (Spark, Kafka, MinIO, Delta Lake, GraphX)
 
-Projet du module **Écosystème Big Data** (5IASDR, EMSI, année universitaire 2026/2027).
+Projet du module **Écosystème Big Data** (classe 5IASDR5, EMSI, année universitaire 2026/2027).
 
 - **Réalisé par :** Adam Sahtellil et Ilyas Kabbouri (binôme)
 - **Encadré par :** Pr. Meryem Ennakri
