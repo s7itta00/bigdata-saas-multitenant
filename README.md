@@ -28,6 +28,7 @@ Projet du module **Écosystème Big Data** (classe 5IASDR5, EMSI, année univers
 │   ├── lancer_scala.sh       lanceur spark-shell pour GraphX
 │   ├── partie4_streaming.py  partie5_pipeline.py  partie6_graphframes.py  partie6_graphx.scala
 │   └── sorties/              visualisation du sous-graphe (PNG) et métriques JSON pour le dashboard
+├── dashboard/                interface Django de visualisation (python dashboard/manage.py runserver)
 ├── data/                     producer.py, tenants.json, graph/ (données fournies)
 ├── rapport/                  rapports PDF : Jalon 1, final (9 pages), final détaillé (50 pages)
 └── captures/                 52 captures (Jalon 1 : 1 à 26, Partie 4 : 27 à 31, Partie 5 : 32 à 41, Partie 6 : 42 à 52)
@@ -224,7 +225,21 @@ docker exec -it jupyter bash /home/jovyan/jobs/lancer_scala.sh partie6_graphx.sc
 GraphFrames écrit d'abord le graphe en Parquet (`lake/silver/graph/`) : le script GraphX le relit,
 il doit donc être lancé **après**.
 
-### 4.6 Arrêter
+### 4.6 Interface de visualisation (Django)
+
+Interface locale qui présente les résultats déjà calculés : elle s'ouvre **sans Docker ni Spark**.
+
+```powershell
+pip install -r dashboard/requirements.txt
+python dashboard/manage.py runserver
+```
+
+Ouvrir http://localhost:8000. Pages : accueil, entreprises, temps réel, graphe, alertes, état du cluster.
+L'énoncé cite un tableau de bord Next.js ; celui-ci est fait avec Django. Il affiche un historique
+et des résultats enregistrés, pas un flux en direct. `python dashboard/preparer_donnees.py` recalcule
+les fichiers de `dashboard/donnees/` à partir de `data/events_history.jsonl`.
+
+### 4.7 Arrêter
 
 ```powershell
 docker compose stop      # arrête les conteneurs (les données MinIO sont conservées)
