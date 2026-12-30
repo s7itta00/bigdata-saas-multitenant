@@ -108,6 +108,26 @@ def fiche_utilisateur(uid, max_ressources=9):
     }
 
 
+def reseau(tid):
+    """Graphe d'une entreprise : ses utilisateurs, ses roles, ses ressources et ce qu'ils atteignent ailleurs."""
+    users, roles, ressources, roles_de, droits = _graphe()
+    siens = [u for u in users.values() if u["tenant_id"] == tid]
+    if not siens:
+        return None
+    a_role = [(u["id"], r) for u in siens for r in roles_de.get(u["id"], [])]
+    ids_roles = {r["id"] for r in roles.values() if r["tenant_id"] == tid}
+    # d'un role d'une autre entreprise, on montre le role mais pas toutes ses ressources (dessin illisible sinon)
+    peut = sorted({(r, x) for r in ids_roles for x, _ in droits.get(r, [])})
+    ids_ress = {r["id"] for r in ressources.values() if r["tenant_id"] == tid} | {x for _, x in peut}
+    ids_roles |= {r for _, r in a_role}
+    return {"tenant": tid, "a_role": a_role, "peut": peut,
+            "utilisateurs": [{"id": u["id"], "actif": u["status"] == "active"} for u in siens],
+            "roles": [{"id": r, "nom": roles[r]["name"], "tenant": roles[r]["tenant_id"],
+                       "autre": roles[r]["tenant_id"] != tid} for r in sorted(ids_roles)],
+            "ressources": [{"id": x, "type": ressources[x]["resource_type"], "sensibilite": ressources[x]["sensitivity"],
+                            "autre": ressources[x]["tenant_id"] != tid} for x in sorted(ids_ress)]}
+
+
 def preuve():
     """Ecrite par « partie5_pipeline.py verif ». Pas de cache : relue a chaque affichage."""
     p = _json(SORTIES / "preuve_streaming.json")

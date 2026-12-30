@@ -28,6 +28,14 @@ class PagesTest(SimpleTestCase):
         self.assertEqual(sum(int(r["texte"]) for r in c["regles"]), 146)
         self.assertEqual(donnees.erreurs_par_offre(), {"enterprise": 0.74, "pro": 0.86, "starter": 1.92, "free": 2.71})
 
+    def test_reseau(self):
+        r = self.client.get("/api/reseau/T-01/").json()
+        self.assertEqual((len(r["utilisateurs"]), sum(not x["autre"] for x in r["roles"])), (293, 7))
+        connus = {x["id"] for k in ("utilisateurs", "roles", "ressources") for x in r[k]}
+        self.assertTrue(all(a in connus and b in connus for a, b in r["a_role"] + r["peut"]))
+        self.assertIn("RL-08-MANAGER", [x["id"] for x in r["roles"] if x["autre"]])
+        self.assertEqual(self.client.get("/api/reseau/T-99/").status_code, 404)
+
     def test_port_ouvert_sans_page_web(self):
         """Cas du port 4040 publie par Docker sans application Spark : connexion acceptee, aucune reponse."""
         from .views import _ouvert

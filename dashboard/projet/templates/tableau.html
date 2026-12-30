@@ -9,6 +9,33 @@
   <div><strong>{{ alertes|length }}</strong><span>alertes à vérifier</span></div>
 </div>
 
+<div class="gold-titre" id="graphe"><h2>Graphe : qui a accès à quoi ?</h2>
+  <label class="recherche" for="entreprise">Entreprise <select id="entreprise">{% for t in tenants %}<option value="{{ t.id }}" {% if t.id == choisie %}selected{% endif %}>{{ t.nom }} ({{ t.id }})</option>{% endfor %}</select></label></div>
+<div class="dessin-cadre"><div id="reseau" data-url="{% url 'api_reseau' 'T-00' %}"></div></div>
+<p class="legende"><span class="pt u"></span>utilisateur <span class="pt i"></span>compte désactivé <span class="pt r"></span>rôle <span class="pt s"></span>ressource <span class="pt x"></span>autre entreprise, à vérifier</p>
+<p class="lecture"><span id="reseau-info" role="status">Chargement du graphe…</span> Passez la souris sur un point pour voir ses liens. Cliquez sur un utilisateur pour voir ses droits.</p>
+<h3 id="utilisateur">Les droits d'un utilisateur</h3>
+<div class="choix">
+  {% for id, texte in cas %}<a href="?t={{ choisie }}&amp;u={{ id }}#utilisateur" {% if id == demande %}aria-current="true"{% endif %}><b>{{ id }}</b>{{ texte }}</a>{% endfor %}
+</div>
+<form method="get" action="#utilisateur" class="recherche"><input type="hidden" name="t" value="{{ choisie }}">
+  <label for="u">Autre utilisateur</label>
+  <input id="u" name="u" list="ids" value="{{ demande }}" autocomplete="off">
+  <datalist id="ids">{% for i in ids %}<option value="{{ i }}">{% endfor %}</datalist>
+  <button>Afficher</button>
+</form>
+{% if fiche %}
+<p><b>{{ fiche.utilisateur.id }}</b> · {{ fiche.utilisateur.tenant }} ·
+  {% if fiche.utilisateur.actif %}compte actif{% else %}<b>compte désactivé</b>{% endif %} ·
+  {{ fiche.roles|length }} rôle{{ fiche.roles|length|pluralize }} ·
+  {{ fiche.total_ressources }} ressource{{ fiche.total_ressources|pluralize }} accessible{{ fiche.total_ressources|pluralize }} ·
+  {{ fiche.alertes|length }} alerte{{ fiche.alertes|length|pluralize }}</p>
+<div class="dessin-cadre"><div id="dessin"></div></div>
+<p class="legende"><span class="trait"></span> droit dans la même entreprise <span class="trait rouge"></span> droit vers une autre entreprise, à vérifier</p>
+{% if fiche.total_ressources > fiche.ressources|length %}<p class="lecture">Le dessin montre {{ fiche.ressources|length }} ressources sur {{ fiche.total_ressources }}.</p>{% endif %}
+{{ fiche|json_script:"donnees-graphe" }}
+{% else %}<p class="erreur" role="alert">L'utilisateur « {{ demande }} » n'existe pas. Un identifiant ressemble à U-01-0072.</p>{% endif %}
+
 <h2>Activité par entreprise</h2>
 <div class="onglets" role="group" aria-label="Mesure affichée">
   <button data-m="total" aria-pressed="true">Événements</button>
@@ -49,28 +76,6 @@
 </div>
 <p class="lecture">Résultat de l'étape <code>verif</code> du {{ preuve.date|date:"j F Y" }}.</p>
 
-<h2 id="graphe">Graphe : qui a accès à quoi ?</h2>
-<p>{{ nb_users }} utilisateurs, {{ nb_roles }} rôles et {{ nb_ressources }} ressources. Choisissez un utilisateur pour voir ses droits.</p>
-<div class="choix">
-  {% for id, texte in cas %}<a href="?u={{ id }}#graphe" {% if id == demande %}aria-current="true"{% endif %}><b>{{ id }}</b>{{ texte }}</a>{% endfor %}
-</div>
-<form method="get" action="#graphe" class="recherche">
-  <label for="u">Autre utilisateur</label>
-  <input id="u" name="u" list="ids" value="{{ demande }}" autocomplete="off">
-  <datalist id="ids">{% for i in ids %}<option value="{{ i }}">{% endfor %}</datalist>
-  <button>Afficher</button>
-</form>
-{% if fiche %}
-<p><b>{{ fiche.utilisateur.id }}</b> · {{ fiche.utilisateur.tenant }} ·
-  {% if fiche.utilisateur.actif %}compte actif{% else %}<b>compte désactivé</b>{% endif %} ·
-  {{ fiche.roles|length }} rôle{{ fiche.roles|length|pluralize }} ·
-  {{ fiche.total_ressources }} ressource{{ fiche.total_ressources|pluralize }} accessible{{ fiche.total_ressources|pluralize }} ·
-  {{ fiche.alertes|length }} alerte{{ fiche.alertes|length|pluralize }}</p>
-<div class="dessin-cadre"><div id="dessin"></div></div>
-<p class="legende"><span class="trait"></span> droit dans la même entreprise <span class="trait rouge"></span> droit vers une autre entreprise, à vérifier</p>
-{% if fiche.total_ressources > fiche.ressources|length %}<p class="lecture">Le dessin montre {{ fiche.ressources|length }} ressources sur {{ fiche.total_ressources }}.</p>{% endif %}
-{{ fiche|json_script:"donnees-graphe" }}
-{% else %}<p class="erreur" role="alert">L'utilisateur « {{ demande }} » n'existe pas. Un identifiant ressemble à U-01-0072.</p>{% endif %}
 {{ tenants|json_script:"donnees-tenants" }}{{ noms|json_script:"noms" }}
 {% endblock %}
-{% block script %}<script type="module" src="{% static 'tenants.js' %}"></script><script type="module" src="{% static 'gold.js' %}"></script>{% if fiche %}<script type="module" src="{% static 'graphe.js' %}"></script>{% endif %}{% endblock %}
+{% block script %}<script type="module" src="{% static 'reseau.js' %}?v={{ v }}"></script><script type="module" src="{% static 'tenants.js' %}?v={{ v }}"></script><script type="module" src="{% static 'gold.js' %}?v={{ v }}"></script>{% if fiche %}<script type="module" src="{% static 'graphe.js' %}?v={{ v }}"></script>{% endif %}{% endblock %}

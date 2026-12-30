@@ -243,7 +243,7 @@ L'énoncé cite un tableau de bord Next.js ; celui-ci est fait avec Django.
 | Entreprises | `data/events_history.jsonl`, résumé par `python dashboard/preparer_donnees.py` |
 | Temps réel, activité | table Delta `lake/gold/kpi_tenant_10min` lue dans MinIO avec `deltalake` (sans Spark), relue toutes les 15 s |
 | Temps réel, preuve | `jobs/sorties/preuve_streaming.json`, écrit par `partie5_pipeline.py verif` |
-| Graphe | `data/graph/` |
+| Graphe d'une entreprise, droits d'un utilisateur | `data/graph/` |
 | Alertes | `jobs/sorties/graph_metrics_dashboard.json`, écrit par `partie6_graphframes.py` |
 | Page Cluster | test des services à l'ouverture de la page |
 
