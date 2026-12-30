@@ -1,0 +1,76 @@
+{% extends "base.html" %}{% load static %}
+{% block contenu %}
+<h1>Tableau de bord</h1>
+<p class="intro">L'activité de {{ tenants|length }} entreprises clientes, du 9 au 15 novembre 2026.</p>
+<div class="chiffres">
+  <div><strong>{{ total }}</strong><span>événements analysés</span></div>
+  <div><strong>{{ taux_ok }} %</strong><span>réussis</span></div>
+  <div><strong>{{ erreurs }}</strong><span>erreurs</span></div>
+  <div><strong>{{ alertes|length }}</strong><span>alertes à vérifier</span></div>
+</div>
+
+<h2>Activité par entreprise</h2>
+<div class="onglets" role="group" aria-label="Mesure affichée">
+  <button data-m="total" aria-pressed="true">Événements</button>
+  <button data-m="taux_erreur" aria-pressed="false">Taux d'erreur</button>
+  <button data-m="latence" aria-pressed="false">Temps de réponse</button>
+</div>
+<div class="deux">
+  <section><h3 id="titre-graphique"></h3><div id="barres" class="barres" role="group" aria-labelledby="titre-graphique"></div></section>
+  <aside id="fiche" aria-live="polite"></aside>
+</div>
+<p class="lecture" id="lecture"></p>
+
+<div class="moities">
+  <section><h2>Taux d'erreur par offre</h2>
+    <div class="barres">{% for b in offres %}<div><span>{{ b.nom }}</span><span class="piste"><i style="width:calc((100% - 78px) * {{ b.largeur }} / 100)"></i><span>{{ b.texte }}</span></span></div>{% endfor %}</div></section>
+  <section><h2>Alertes par règle</h2>
+    <div class="barres longues">{% for b in regles %}<div><span>{{ b.nom }}</span><span class="piste"><i style="width:calc((100% - 78px) * {{ b.largeur }} / 100)"></i><span>{{ b.texte }}</span></span></div>{% endfor %}</div></section>
+</div>
+<p class="gravites">{% for g, n in gravites %}<span class="g {{ g }}">{{ g }} : {{ n }}</span>{% endfor %}</p>
+<details><summary>Voir la liste des {{ alertes|length }} alertes</summary>
+<div class="liste" tabindex="0" role="region" aria-label="Liste des alertes"><table><thead><tr><th>Gravité</th><th>Entreprise</th><th>Règle</th><th>Qui ou quoi</th><th>Détail</th></tr></thead><tbody>
+{% for a in alertes %}<tr><td><span class="g {{ a.gravite }}">{{ a.gravite }}</span></td><td>{{ a.tenant }}</td><td>{{ a.regle }}</td><td>{{ a.entite }}</td><td>{{ a.motif }}</td></tr>{% endfor %}
+</tbody></table></div></details>
+
+<div class="gold-titre"><h2>Temps réel : activité par tranche de 10 minutes</h2><p id="etat" class="etat-gold" role="status">Lecture de la table Gold…</p></div>
+<div id="gold" data-url="{% url 'api_gold' %}" hidden>
+  <div id="colonnes" class="colonnes"></div>
+  <h3 id="titre-fenetre"></h3>
+  <div class="defile"><table><thead><tr><th>Entreprise</th><th>Événements</th><th>Erreurs</th><th>Refusés</th><th>Temps moyen</th></tr></thead><tbody id="lignes"></tbody></table></div>
+</div>
+<p class="lecture" id="source"></p>
+<h3>Le nettoyage des messages Kafka</h3>
+<div class="flux">
+  <div><strong>{{ preuve.messages }}</strong><span>messages lus dans Kafka</span></div>
+  <div class="moins"><strong>− {{ preuve.doublons_kafka }}</strong><span>doublons retirés</span></div>
+  <div class="moins"><strong>− {{ preuve.absents }}</strong><span>arrivés trop tard</span></div>
+  <div class="fin"><strong>{{ preuve.silver }}</strong><span>lignes propres dans Silver</span></div>
+</div>
+<p class="lecture">Résultat de l'étape <code>verif</code> du {{ preuve.date|date:"j F Y" }}.</p>
+
+<h2 id="graphe">Graphe : qui a accès à quoi ?</h2>
+<p>{{ nb_users }} utilisateurs, {{ nb_roles }} rôles et {{ nb_ressources }} ressources. Choisissez un utilisateur pour voir ses droits.</p>
+<div class="choix">
+  {% for id, texte in cas %}<a href="?u={{ id }}#graphe" {% if id == demande %}aria-current="true"{% endif %}><b>{{ id }}</b>{{ texte }}</a>{% endfor %}
+</div>
+<form method="get" action="#graphe" class="recherche">
+  <label for="u">Autre utilisateur</label>
+  <input id="u" name="u" list="ids" value="{{ demande }}" autocomplete="off">
+  <datalist id="ids">{% for i in ids %}<option value="{{ i }}">{% endfor %}</datalist>
+  <button>Afficher</button>
+</form>
+{% if fiche %}
+<p><b>{{ fiche.utilisateur.id }}</b> · {{ fiche.utilisateur.tenant }} ·
+  {% if fiche.utilisateur.actif %}compte actif{% else %}<b>compte désactivé</b>{% endif %} ·
+  {{ fiche.roles|length }} rôle{{ fiche.roles|length|pluralize }} ·
+  {{ fiche.total_ressources }} ressource{{ fiche.total_ressources|pluralize }} accessible{{ fiche.total_ressources|pluralize }} ·
+  {{ fiche.alertes|length }} alerte{{ fiche.alertes|length|pluralize }}</p>
+<div class="dessin-cadre"><div id="dessin"></div></div>
+<p class="legende"><span class="trait"></span> droit dans la même entreprise <span class="trait rouge"></span> droit vers une autre entreprise, à vérifier</p>
+{% if fiche.total_ressources > fiche.ressources|length %}<p class="lecture">Le dessin montre {{ fiche.ressources|length }} ressources sur {{ fiche.total_ressources }}.</p>{% endif %}
+{{ fiche|json_script:"donnees-graphe" }}
+{% else %}<p class="erreur" role="alert">L'utilisateur « {{ demande }} » n'existe pas. Un identifiant ressemble à U-01-0072.</p>{% endif %}
+{{ tenants|json_script:"donnees-tenants" }}{{ noms|json_script:"noms" }}
+{% endblock %}
+{% block script %}<script type="module" src="{% static 'tenants.js' %}"></script><script type="module" src="{% static 'gold.js' %}"></script>{% if fiche %}<script type="module" src="{% static 'graphe.js' %}"></script>{% endif %}{% endblock %}

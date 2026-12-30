@@ -1,0 +1,11 @@
+{
+  "origine": "capture 40",
+  "date": "2026-12-01T19:17:09Z",
+  "messages": 25770,
+  "doublons_kafka": 436,
+  "absents": 199,
+  "silver": 25135,
+  "doublons_silver": 0,
+  "retard_min_absents": 10.5,
+  "exemple": {"event_id": "EVT-9615132193", "heure": "18:45:57", "arrivee": "18:56:25", "retard_min": 10.5}
+}

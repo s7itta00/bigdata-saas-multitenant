@@ -4,13 +4,11 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from django.conf import settings
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
-from . import donnees
-
-# Resultats de la verification « verif » (Partie 5) du 1er decembre 2026 : capture 40.
-PREUVE = {"messages": 25770, "doublons": 436, "retards": 199, "silver": 25135}
+from . import donnees, gold
 
 CAS = [("U-01-0072", "Un rôle dans une autre entreprise"), ("U-07-0117", "10 rôles à la fois"),
        ("U-04-0129", "Compte désactivé, mais encore utilisé"), ("U-01-0009", "Un utilisateur ordinaire")]
@@ -22,45 +20,36 @@ SERVICES = [("Spark Master", 8080, "http://localhost:8080", "Le chef du cluster 
             ("Kafka", 9092, None, "La file des événements. Pas de page web.")]
 
 
-@require_GET
-def accueil(request):
-    t = donnees.tenants()
-    return render(request, "accueil.html", {
-        "total": sum(x["total"] for x in t), "nb_tenants": len(t), "nb_alertes": len(donnees.alertes()),
-        "preuve": PREUVE})
+def _barres(paires):
+    """(nom, valeur, texte) -> barres dont la plus longue occupe toute la place."""
+    maxi = max(valeur for _, valeur, _ in paires)
+    return [{"nom": nom, "texte": texte, "largeur": round(100 * valeur / maxi)} for nom, valeur, texte in paires]
 
 
 @require_GET
-def tenants(request):
-    return render(request, "tenants.html", {"tenants": donnees.tenants()})
-
-
-@require_GET
-def temps_reel(request):
-    return render(request, "temps_reel.html", {"p": PREUVE})
-
-
-@require_GET
-def graphe(request):
+def tableau(request):
+    t, alertes, m = donnees.tenants(), donnees.alertes(), donnees.metriques_graphe()["par_tenant"]
+    total, ok, erreurs = (sum(x[k] for x in t) for k in ("total", "ok", "erreurs"))
+    offres = sorted(donnees.erreurs_par_offre().items(), key=lambda o: -o[1])
+    par_regle, par_gravite = Counter(a["regle"] for a in alertes), Counter(a["gravite"] for a in alertes)
     demande = request.GET.get("u", CAS[0][0]).strip().upper()
-    fiche = donnees.fiche_utilisateur(demande)
-    m = donnees.metriques_graphe()["par_tenant"]
-    return render(request, "graphe.html", {
-        "demande": demande, "fiche": fiche, "cas": CAS, "ids": donnees.identifiants_utilisateurs(),
+    return render(request, "tableau.html", {
+        "tenants": t, "noms": {x["id"]: x["nom"] for x in t}, "preuve": donnees.preuve(), "alertes": alertes,
+        "total": total, "taux_ok": round(100 * ok / total, 1), "erreurs": erreurs,
+        "offres": _barres([(o, taux, f"{taux:.2f} %".replace(".", ",")) for o, taux in offres]),
+        "regles": _barres([(r, nb, str(nb)) for r, nb in par_regle.most_common()]),
+        "gravites": [(g, par_gravite[g]) for g in donnees.GRAVITES],
+        "demande": demande, "fiche": donnees.fiche_utilisateur(demande), "cas": CAS,
+        "ids": donnees.identifiants_utilisateurs(),
         "nb_users": sum(x["nb_users"] for x in m), "nb_roles": sum(x["nb_roles"] for x in m),
         "nb_ressources": sum(x["nb_resources"] for x in m)})
 
 
 @require_GET
-def alertes(request):
-    toutes = donnees.alertes()
-    choix = {k: request.GET.get(k, "") for k in ("gravite", "code", "tenant")}
-    lignes = [a for a in toutes if all(not v or a[k] == v for k, v in choix.items())]
-    par_gravite = Counter(a["gravite"] for a in toutes)
-    return render(request, "alertes.html", {
-        "lignes": lignes, "total": len(toutes), "choix": choix, "regles": donnees.REGLES.items(),
-        "gravites": [(g, par_gravite[g]) for g in donnees.GRAVITES],
-        "tenants": [t["id"] for t in donnees.tenants()]})
+def api_gold(request):
+    reponse = JsonResponse(gold.lire())
+    reponse["Cache-Control"] = "no-store"
+    return reponse
 
 
 def _ouvert(port, web):

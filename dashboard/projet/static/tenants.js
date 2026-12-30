@@ -1,4 +1,4 @@
-const tenants = JSON.parse(document.getElementById("donnees").textContent);
+const tenants = JSON.parse(document.getElementById("donnees-tenants").textContent);
 const nb = (v, d = 0) => v.toLocaleString("fr-FR", { useGrouping: "always", minimumFractionDigits: d, maximumFractionDigits: d });
 const MESURES = {
   total: { titre: "Nombre d'événements", f: v => nb(v), lecture: "Les plus grands clients produisent le plus d'événements." },
@@ -27,7 +27,7 @@ function dessiner() {
   [["Identifiant", t.id], ["Secteur", t.secteur], ["Ville", t.ville], ["Offre", t.plan], ["Événements", nb(t.total)], ["Réussis", nb(t.ok)],
    ["Erreurs", nb(t.erreurs)], ["Refusés", nb(t.refus)], ["Taux d'erreur", nb(t.taux_erreur, 2) + " %"], ["Temps moyen", nb(t.latence, 1) + " ms"]]
     .forEach(([k, v]) => dl.append(el("dt", k), el("dd", v)));
-  fiche.replaceChildren(el("h2", t.nom), dl);
+  fiche.replaceChildren(el("h3", t.nom), dl);
 }
 document.querySelectorAll(".onglets button").forEach(b => b.addEventListener("click", () => {
   mesure = b.dataset.m;

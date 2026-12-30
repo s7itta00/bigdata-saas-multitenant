@@ -310,6 +310,7 @@ elif ETAPE == "verif":
     print(f"Kafka (meme plage) : {n_kafka} messages, {n_ids_kafka} event_id distincts "
           f"(doublons envoyes par le producteur : {n_kafka - n_ids_kafka})")
     print(f"event_id presents dans Kafka mais absents de Silver : {n_manq}")
+    retard_min, exemple = None, None
     if n_manq:
         retard = (kafka.join(manquants, "event_id")
                   .withColumn("retard_min",
@@ -317,7 +318,20 @@ elif ETAPE == "verif":
                                        - F.col("event_time").cast("long")) / 60, 1)))
         print("Detail des absents (attendu : evenements trop en retard, rejetes par le watermark) :")
         retard.dropDuplicates(["event_id"]).orderBy("retard_min").show(10, truncate=False)
-        print(f"retard minimum des absents : {retard.agg(F.min('retard_min')).first()[0]} min")
+        retard_min = retard.agg(F.min('retard_min')).first()[0]
+        print(f"retard minimum des absents : {retard_min} min")
+        ex = retard.orderBy("retard_min", "event_id").first()
+        exemple = {"event_id": ex.event_id, "heure": f"{ex.event_time:%H:%M:%S}",
+                   "arrivee": f"{ex.kafka_time:%H:%M:%S}", "retard_min": ex.retard_min}
+
+    # resultat enregistre pour l'interface Django (tableau de bord)
+    preuve = {"origine": "verif", "date": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+              "messages": n_kafka, "doublons_kafka": n_kafka - n_ids_kafka, "absents": n_manq,
+              "silver": n, "doublons_silver": n - n_ids, "retard_min_absents": retard_min, "exemple": exemple}
+    sortie = "/home/jovyan/jobs/sorties/preuve_streaming.json"
+    with open(sortie, "w", encoding="utf-8") as f:
+        json.dump(preuve, f, ensure_ascii=False, indent=2)
+    print(f"preuve enregistree : {sortie}")
 
 else:
     sys.exit("Etapes : pipeline | fenetres tumbling|sliding|session | gold | offsets | verif")

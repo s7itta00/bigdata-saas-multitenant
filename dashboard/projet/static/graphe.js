@@ -1,4 +1,4 @@
-const d = JSON.parse(document.getElementById("donnees").textContent);
+const d = JSON.parse(document.getElementById("donnees-graphe").textContent);
 const NS = "http://www.w3.org/2000/svg", GRIS = "#8b9a91", ROUGE = "#b3261e";
 const pas = 58, n = Math.max(d.roles.length, d.ressources.length, 1), H = n * pas + 56;
 const svg = document.createElementNS(NS, "svg");

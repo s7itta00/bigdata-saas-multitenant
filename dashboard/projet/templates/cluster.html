@@ -2,16 +2,18 @@
 {% block titre %}Cluster{% endblock %}
 {% block contenu %}
 <h1>{% if nb_ok %}{{ nb_ok }} service{{ nb_ok|pluralize }} sur {{ services|length }} en marche{% else %}Le cluster est arrêté{% endif %}</h1>
-<p class="intro">État vérifié à l'ouverture de cette page. Rechargez-la pour l'actualiser.{% if not nb_ok %} Les autres pages fonctionnent quand même.{% endif %}</p>
-<table><thead><tr><th>Service</th><th>État</th><th>À quoi il sert</th><th>Ouvrir</th></tr></thead><tbody>
-{% for s in services %}<tr><th scope="row">{{ s.nom }}</th><td><span class="etat {% if s.ok %}ok{% endif %}">{% if s.ok %}En marche{% else %}Arrêté{% endif %}</span></td><td>{{ s.texte }}</td><td>{% if s.url and s.ok %}<a href="{{ s.url }}" target="_blank" rel="noopener">localhost:{{ s.port|stringformat:"d" }}</a>{% else %}port {{ s.port|stringformat:"d" }}{% endif %}</td></tr>{% endfor %}
-</tbody></table>
+<p class="intro">État vérifié à l'ouverture de cette page. Rechargez-la pour l'actualiser.{% if not nb_ok %} Le tableau de bord fonctionne quand même.{% endif %}</p>
+<div class="services">
+{% for s in services %}<div><h2>{{ s.nom }}</h2><span class="etat {% if s.ok %}ok{% endif %}">{% if s.ok %}En marche{% else %}Arrêté{% endif %}</span><p>{{ s.texte }}</p>{% if s.url and s.ok %}<a class="ouvrir" href="{{ s.url }}" target="_blank" rel="noopener">Ouvrir {{ s.nom }}</a>{% endif %}<small>Port {{ s.port|stringformat:"d" }}</small></div>{% endfor %}
+</div>
 <h2>Montrer le temps réel</h2>
 <ol>
   <li>Ouvrir Docker Desktop, puis démarrer le cluster dans PowerShell :<pre>cd "{{ dossier }}"
 docker compose up -d</pre></li>
   <li>Dans ce terminal, lancer le producteur :<pre>python data/producer.py --mode kafka --rate 20</pre></li>
-  <li>Dans un deuxième terminal, lancer Spark :<pre>docker exec -it -e CORES_MAX=2 jupyter bash /home/jovyan/jobs/lancer.sh partie4_streaming.py comptage</pre></li>
+  <li>Dans un deuxième terminal, lancer <b>une seule</b> de ces deux étapes.
+    <p>Pour voir les compteurs dans le terminal :</p><pre>docker exec -it -e CORES_MAX=2 jupyter bash /home/jovyan/jobs/lancer.sh partie4_streaming.py comptage</pre>
+    <p>Pour remplir la table Gold et mettre à jour le <a href="{% url 'tableau' %}">Tableau de bord</a> :</p><pre>docker exec -it -e CORES_MAX=2 jupyter bash /home/jovyan/jobs/lancer.sh partie5_pipeline.py pipeline</pre></li>
   <li>Recharger cette page, puis ouvrir « Jobs Spark ».</li>
 </ol>
 {% endblock %}

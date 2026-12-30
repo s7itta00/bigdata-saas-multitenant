@@ -234,10 +234,22 @@ pip install -r dashboard/requirements.txt
 python dashboard/manage.py runserver
 ```
 
-Ouvrir http://localhost:8000. Pages : accueil, entreprises, temps réel, graphe, alertes, état du cluster.
-L'énoncé cite un tableau de bord Next.js ; celui-ci est fait avec Django. Il affiche un historique
-et des résultats enregistrés, pas un flux en direct. `python dashboard/preparer_donnees.py` recalcule
-les fichiers de `dashboard/donnees/` à partir de `data/events_history.jsonl`.
+Ouvrir http://localhost:8000. Deux pages : le tableau de bord (statistiques et graphes)
+et le cluster (état des services et liens pour les ouvrir).
+L'énoncé cite un tableau de bord Next.js ; celui-ci est fait avec Django.
+
+| Partie | Source des données |
+|---|---|
+| Entreprises | `data/events_history.jsonl`, résumé par `python dashboard/preparer_donnees.py` |
+| Temps réel, activité | table Delta `lake/gold/kpi_tenant_10min` lue dans MinIO avec `deltalake` (sans Spark), relue toutes les 15 s |
+| Temps réel, preuve | `jobs/sorties/preuve_streaming.json`, écrit par `partie5_pipeline.py verif` |
+| Graphe | `data/graph/` |
+| Alertes | `jobs/sorties/graph_metrics_dashboard.json`, écrit par `partie6_graphframes.py` |
+| Page Cluster | test des services à l'ouverture de la page |
+
+La partie Temps réel n'indique « En direct » que si la table Gold a été écrite depuis moins de 3 minutes
+(étape `pipeline` en marche). Si MinIO est arrêté, elle montre la dernière copie lue, avec sa date.
+La version de `preuve_streaming.json` fournie est recopiée de la capture 40 ; relancer `verif` la remplace.
 
 ### 4.7 Arrêter
 

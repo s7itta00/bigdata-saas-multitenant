@@ -2,20 +2,16 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block titre %}Accueil{% endblock %} · Projet Big Data</title>
+<title>{% block titre %}Tableau de bord{% endblock %} · Projet Big Data</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
 <header>
-  <a class="marque" href="{% url 'accueil' %}">Projet Big Data <span>5IASDR5</span></a>
+  <a class="marque" href="{% url 'tableau' %}">Projet Big Data <span>5IASDR5</span></a>
   <nav aria-label="Pages">
   {% with n=request.resolver_match.url_name %}
-    <a href="{% url 'accueil' %}" {% if n == 'accueil' %}aria-current="page"{% endif %}>Accueil</a>
-    <a href="{% url 'tenants' %}" {% if n == 'tenants' %}aria-current="page"{% endif %}>Entreprises</a>
-    <a href="{% url 'temps_reel' %}" {% if n == 'temps_reel' %}aria-current="page"{% endif %}>Temps réel</a>
-    <a href="{% url 'graphe' %}" {% if n == 'graphe' %}aria-current="page"{% endif %}>Graphe</a>
-    <a href="{% url 'alertes' %}" {% if n == 'alertes' %}aria-current="page"{% endif %}>Alertes</a>
+    <a href="{% url 'tableau' %}" {% if n == 'tableau' %}aria-current="page"{% endif %}>Tableau de bord</a>
     <a href="{% url 'cluster' %}" {% if n == 'cluster' %}aria-current="page"{% endif %}>Cluster</a>
   {% endwith %}
   </nav>

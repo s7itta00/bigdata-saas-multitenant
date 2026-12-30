@@ -17,3 +17,6 @@ desktop.ini
 .vscode/
 .idea/
 ~$*.docx
+
+# Copie locale de la table Gold (interface Django)
+dashboard/donnees/local/

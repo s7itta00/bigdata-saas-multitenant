@@ -1,6 +1,7 @@
 """Lecture des resultats du projet. Aucun calcul Spark ici : on lit les fichiers deja produits."""
 import json
 from collections import defaultdict
+from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,6 +42,15 @@ def _jsonl(chemin):
 @lru_cache
 def tenants():
     return _json(DASH / "donnees" / "tenants.json")
+
+
+def erreurs_par_offre():
+    """Taux d'erreur en % pour chaque offre commerciale."""
+    total, erreurs = defaultdict(int), defaultdict(int)
+    for t in tenants():
+        total[t["plan"]] += t["total"]
+        erreurs[t["plan"]] += t["erreurs"]
+    return {offre: round(100 * erreurs[offre] / total[offre], 2) for offre in total}
 
 
 @lru_cache
@@ -96,6 +106,13 @@ def fiche_utilisateur(uid, max_ressources=9):
         "total_ressources": len(atteintes),
         "alertes": [a for a in alertes() if uid in a["entite"].split(" → ")],
     }
+
+
+def preuve():
+    """Ecrite par « partie5_pipeline.py verif ». Pas de cache : relue a chaque affichage."""
+    p = _json(SORTIES / "preuve_streaming.json")
+    p["date"] = datetime.fromisoformat(p["date"])
+    return p
 
 
 @lru_cache
